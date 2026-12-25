@@ -4,9 +4,9 @@ A small, fast algorithm that detects a person moving past a passive infrared (PI
 
 This is the code from my master's thesis and an ISSNIP 2009 paper. It also includes the closed-form model of the sensor signal from that work.
 
-![Animated plot of a motion sensor signal over 70 seconds. Four sprints each cause a sharp swing, and the detector marks each one as an intrusion, with no false alarms.](sprints.gif)
+![Animated plots of two motion sensor signals, with the detector on top and a count of ones below. Both catch all four sprints. On clutter from a fern, the detector raises an alarm in 4 of 55 windows and the count in all 55.](clutter.gif)
 
-Four sprints past the sensor, 3 m away. 3.0 V converter reference.
+Same settings on both recordings. Both methods catch all four sprints. On the fern, the count alarms in every window and the detector in 4 of 55. The ones and zeros use estimated comparator levels.
 
 ![Online phase of the intrusion detection algorithm](IntrusionDetectAlgoOnlinePhase.png)
 
