@@ -1,0 +1,4 @@
+detect
+tests/test_algorithm_constants
+tests/test_detect
+*.o
