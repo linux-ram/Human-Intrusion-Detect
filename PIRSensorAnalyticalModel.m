@@ -77,4 +77,4 @@ hold on;
 plot(b,'r','LineWidth',2);
 axis([0 length(y) 0 3])
 title('Intruder Signature - Analytical Model vs Real Data','FontSize',25,'FontWeight','bold')
-xlabel('Amplitude (volts)','FontSize',19,'FontWeight','bold')
+xlabel('Sample Index','FontSize',19,'FontWeight','bold')
