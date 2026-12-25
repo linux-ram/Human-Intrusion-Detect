@@ -11,6 +11,8 @@ Communication Systems and Networks (COMSNETS), 2010 Second International Confere
 
 We suggest the user refer to the publication for implementation details. **/
 
+#include <stdbool.h>
+
 /*************************************/
 /* CONSTANTS USED IN THE ALGORITHM */
 #define ANALOG_DET_WNDW 128
