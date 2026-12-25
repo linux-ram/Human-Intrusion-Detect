@@ -1,25 +1,67 @@
 # Human-Intrusion-Detect
-Source Code for the Intrusion Detection Algorithm & Analytical Modeling of PIR Sensor. `IntrusionDetectionAlgorithm.c` implements the online phasse of Intrusion Detection Algorithm (shown in Figure below).
 
-<img src="IntrusionDetectAlgoOnlinePhase.png" width="600">
+A small, fast algorithm that detects a person moving past a passive infrared (PIR) motion sensor, even when moving vegetation triggers the sensor too. It is written in C for wireless sensor nodes and was field tested in a network of 15 to 20 nodes.
 
-We suggest the user refer to the publication/masters thesis for implementation details.<br><br>
-Please feel free to use the code in your research and development works. We would appreciate a citation to the paper below when this code is helpful in obtaining results in your future publications.<br><br>
-**Publication for citation:**<br>
-(1) Abu Sajana R., R. Subramanian, P. Vijay Kumar, Syam Krishnan, Bharadwaj Amrutur, Jeena Sebastian, Malati Hegde, S. V. R. Anand, 
-"A Low-Complexity Algorithm for Intrusion Detection in a PIR-Based Wireless Sensor Network,"
-In 5th International Conference on Intelligent Sensors, Sensor Networks and Information Processing (ISSNIP), pages 337–342, Dec 2009.<br><br>
-(2) The SmartDetect WSN Team, "SmartDetect: An efficient WSN implementation for intrusion detection," 
-Communication Systems and Networks (COMSNETS), 2010 Second International Conference on, Bangalore, 2010, pp. 1-2.<br><br>
-Please find my masters thesis [here](https://sites.google.com/site/sramanathan77/M.Sc.%28Engg.%29Thesis.pdf?attredirects=0) and my thesis defense slides [here](https://sites.google.com/site/sramanathan77/defense_slides.pdf?attredirects=0).
+This is the code from my master's thesis and an ISSNIP 2009 paper. It also includes the closed-form model of the sensor signal from that work.
 
-**A Low-Complexity Algorithm for Intrusion Detection in a PIR-Based Wireless Sensor Network**<br>
-• Investigated the problem of detecting a human intruder in the presence of  clutter arising from wind-blown vegetation in a passive infra-red (PIR) based wireless sensor network (WSN).<br>
-• Proposed a low-complexity algorithm based on a combination of Haar Transform (HT) and Support Vector Machine (SVM) based training. Extensive field testing of the algorithm was done. The algorithm exhibited a very good performance.
+![Online phase of the intrusion detection algorithm](IntrusionDetectAlgoOnlinePhase.png)
 
-**Analytical Model For Intruder Signature**<br>
-• Goal was to come up with a model for the intruder signature.<br>
-• Provided a closed-form expression for a good approximation to the intruder waveform.<br>
-•	Developed, for the first time in literature, a model for the PIR sensor’s signature.<br>
-• Used this to determine how to optimally place multiple sensing nodes so as to estimate the path of the intruder in motion.
-<!-- file exchange sync -->
+## Run it
+
+You need a C compiler and `make`.
+
+```sh
+make
+./detect C2v0800016.dat
+make test
+```
+
+Part of the output:
+
+```text
+sample    time_s   volts   adc  result
+   160   34.2000  1.5069  2469  no intruder
+   176   35.4800  1.5412  2525  no intruder
+   192   36.7600  1.5762  2582  no intruder
+   208   38.0399  2.0612  3377  intruder
+   224   39.3199  1.6519  2707  no intruder
+...
+intruder decisions: 1
+```
+
+The other recording, `C2v0800057.dat`, also gives one intruder decision. Run `./detect --help` for the options.
+
+## How it works
+
+1. Take the last 128 samples from the sensor, about 10 seconds.
+2. Run a Haar transform, which needs only additions and subtractions.
+3. Add up the signal energy in 8 frequency bands.
+4. Classify the result with a linear SVM trained offline.
+
+It decides every 16 samples, about 1.3 seconds, and reports each event once.
+
+## Notes on the recordings
+
+- The detector runs at 12.5 samples per second, as in the thesis. The recordings were sampled faster, so `detect` keeps only the samples it needs.
+- A sensor node runs all the time, but these recordings are short. `detect` adds 12 seconds of quiet signal before each one so the detector can settle. Without it (`--quiet 0`), neither recording gives an intruder decision.
+- Converting volts to sensor readings assumes a 12-bit converter with a 2.5 V reference.
+- The recordings are not labeled, so this output is not a measure of accuracy. The paper has the field results.
+
+## Files
+
+- `IntrusionDetectionAlgorithm.c`: the detector
+- `src/detect.c`: runs the detector on a recording
+- `PIRSensorAnalyticalModel.m`: compares a model of the sensor signal with a recording
+- `ZeroCrossingIndexDetector.m`: finds zero crossings in a recording
+
+The two `.m` scripts run in MATLAB or GNU Octave. The SVM training code is not included.
+
+## References
+
+- R. Subramanian, "A Low-Complexity Algorithm for Intrusion Detection in a PIR-Based Wireless Sensor Network," master's thesis, Indian Institute of Science. [PDF](https://ram-subramanian.vercel.app/files/MSc-Thesis.pdf), [IISc page](https://etd.iisc.ac.in/handle/2005/1384)
+- Abu Sajana R., R. Subramanian, P. Vijay Kumar, S. Krishnan, B. Amrutur, J. Sebastian, M. Hegde, S. V. R. Anand, "A Low-Complexity Algorithm for Intrusion Detection in a PIR-Based Wireless Sensor Network," ISSNIP 2009. [PDF](https://ram-subramanian.vercel.app/files/ISSNIP-2009.pdf), [DOI](https://doi.org/10.1109/ISSNIP.2009.5416798)
+- SmartDetect WSN Team, "SmartDetect: An efficient WSN implementation for intrusion detection," COMSNETS 2010.
+
+## License
+
+[MIT](LICENSE)
