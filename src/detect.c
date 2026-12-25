@@ -206,7 +206,7 @@ int main(int argc, char **argv)
         printf("%6ld %9.4f %7.4f %5d  %s\n", kept,
                t[offset] - (double)(lead - j) * period,
                RESTING_ADC * ADC_FULL_SCALE_V / ADC_LEVELS, RESTING_ADC,
-               result == 1 ? "lead-in, intruder" : "lead-in");
+               result == 1 ? "lead-in, Intrusion!" : "lead-in");
     }
 
     for (i = (size_t)offset; i < n; i += (size_t)every) {
@@ -224,17 +224,17 @@ int main(int argc, char **argv)
             clutter++;
         }
         printf("%6ld %9.4f %7.4f %5ld  %s\n", kept, t[i], v[i], adc,
-               result == 1 ? "intruder" : "no intruder");
+               result == 1 ? "Intrusion!" : "no intrusion");
     }
 
     printf("\nwindows classified: %ld\n", windows);
-    printf("intruder decisions: %ld\n", intrusions);
-    printf("no-intruder decisions: %ld\n", clutter);
+    printf("intrusions: %ld\n", intrusions);
+    printf("no intrusion: %ld\n", clutter);
     if (lead_windows > 0) {
         printf("lead-in windows not counted: %ld\n", lead_windows);
     }
     if (lead_intrusions > 0) {
-        printf("intruder decisions in lead-in: %ld\n", lead_intrusions);
+        printf("intrusions in lead-in: %ld\n", lead_intrusions);
     }
     free(t);
     free(v);

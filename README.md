@@ -4,6 +4,10 @@ A small, fast algorithm that detects a person moving past a passive infrared (PI
 
 This is the code from my master's thesis and an ISSNIP 2009 paper. It also includes the closed-form model of the sensor signal from that work.
 
+![Animated plot of a motion sensor signal over 70 seconds. Four sprints each cause a sharp swing, and the detector marks each one as an intrusion, with no false alarms.](sprints.gif)
+
+Four sprints past the sensor, 3 m away. 3.0 V converter reference.
+
 ![Online phase of the intrusion detection algorithm](IntrusionDetectAlgoOnlinePhase.png)
 
 ## Run it
@@ -20,16 +24,16 @@ Part of the output:
 
 ```text
 sample    time_s   volts   adc  result
-   160   34.2000  1.5069  2469  no intruder
-   176   35.4800  1.5412  2525  no intruder
-   192   36.7600  1.5762  2582  no intruder
-   208   38.0399  2.0612  3377  intruder
-   224   39.3199  1.6519  2707  no intruder
+   160   34.2000  1.5069  2469  no intrusion
+   176   35.4800  1.5412  2525  no intrusion
+   192   36.7600  1.5762  2582  no intrusion
+   208   38.0399  2.0612  3377  Intrusion!
+   224   39.3199  1.6519  2707  no intrusion
 ...
-intruder decisions: 1
+intrusions: 1
 ```
 
-The other recording, `C2v0800057.dat`, also gives one intruder decision. Run `./detect --help` for the options.
+The other recording, `C2v0800057.dat`, also gives one intrusion. Run `./detect --help` for the options.
 
 ## How it works
 
@@ -43,7 +47,7 @@ It decides every 16 samples, about 1.3 seconds, and reports each event once.
 ## Notes on the recordings
 
 - The detector runs at 12.5 samples per second, as in the thesis. The recordings were sampled faster, so `detect` keeps only the samples it needs.
-- These recordings are short, so `detect` adds 12 seconds of artificial quiet signal before each one to let the detector settle. Without it (`--quiet 0`), neither recording gives an intruder decision.
+- These recordings are short, so `detect` adds 12 seconds of artificial quiet signal before each one to let the detector settle. Without it (`--quiet 0`), neither recording gives an intrusion.
 - Converting volts to sensor readings assumes a 12-bit converter with a 2.5 V reference.
 - The recordings are not labeled, so this output is not a measure of accuracy. The paper has the field results.
 

@@ -15,15 +15,15 @@ out="$("$DETECT" C2v0800057.dat)" || bad "detect C2v0800057.dat exited with an e
 has "$out" "every 2000-th input sample, 12.5 Hz" "C2v0800057.dat is lowered from 25000 Hz to 12.5 Hz"
 has "$out" "quiet lead-in added: 150 samples, 12 s" "default run adds a 12 s quiet lead-in"
 has "$out" "windows classified: 7" "C2v0800057.dat gives 7 classified windows"
-has "$out" "intruder decisions: 1" "C2v0800057.dat gives 1 intruder decision"
-has "$out" "   176   88.1821  0.6798  1114  intruder" "C2v0800057.dat reports the intruder in the window ending at 88.1821 s"
+has "$out" "intrusions: 1" "C2v0800057.dat gives 1 intrusion"
+has "$out" "   176   88.1821  0.6798  1114  Intrusion!" "C2v0800057.dat reports the intrusion in the window ending at 88.1821 s"
 has "$out" "lead-in windows not counted: 2" "C2v0800057.dat leaves the 2 lead-in windows out of the counts"
 
 out="$("$DETECT" C2v0800016.dat)" || bad "detect C2v0800016.dat exited with an error"
 has "$out" "every 800-th input sample, 12.5 Hz" "C2v0800016.dat is lowered from 10000 Hz to 12.5 Hz"
 has "$out" "windows classified: 15" "C2v0800016.dat gives 15 classified windows"
-has "$out" "intruder decisions: 1" "C2v0800016.dat gives 1 intruder decision"
-has "$out" "   208   38.0399  2.0612  3377  intruder" "C2v0800016.dat reports the intruder in the window ending at 38.0399 s"
+has "$out" "intrusions: 1" "C2v0800016.dat gives 1 intrusion"
+has "$out" "   208   38.0399  2.0612  3377  Intrusion!" "C2v0800016.dat reports the intrusion in the window ending at 38.0399 s"
 
 # Without the lead-in, the suppression flag never clears on these recordings.
 out="$("$DETECT" --quiet 0 C2v0800057.dat)" || bad "--quiet 0 C2v0800057.dat exited with an error"
@@ -31,21 +31,21 @@ has "$out" "quiet lead-in: none" "--quiet 0 adds no lead-in"
 has "$out" "windows classified: 0" "--quiet 0 leaves C2v0800057.dat with no complete window"
 out="$("$DETECT" --quiet 0 C2v0800016.dat)" || bad "--quiet 0 C2v0800016.dat exited with an error"
 has "$out" "windows classified: 7" "--quiet 0 gives 7 classified windows on C2v0800016.dat"
-has "$out" "intruder decisions: 0" "--quiet 0 gives no intruder decision on C2v0800016.dat"
+has "$out" "intrusions: 0" "--quiet 0 gives no intrusion on C2v0800016.dat"
 
 # Lead-in windows are labelled, and lead-in length is rounded to whole samples.
 out="$("$DETECT" --quiet 20 C2v0800016.dat)"
 has "$out" "quiet lead-in added: 250 samples, 20 s" "--quiet 20 adds 250 lead-in samples"
 has "$out" "lead-in windows not counted: 8" "--quiet 20 leaves 8 lead-in windows out of the counts"
-has "$out" "intruder decisions: 1" "--quiet 20 still gives 1 intruder decision on C2v0800016.dat"
-echo "$out" | grep -q "lead-in, intruder" && bad "a lead-in window was reported as intruder" || ok "no lead-in window is reported as intruder"
+has "$out" "intrusions: 1" "--quiet 20 still gives 1 intrusion on C2v0800016.dat"
+echo "$out" | grep -q "lead-in, Intrusion!" && bad "a lead-in window was reported as an intrusion" || ok "no lead-in window is reported as an intrusion"
 out="$("$DETECT" --quiet 12.04 C2v0800016.dat)"
 has "$out" "quiet lead-in added: 151 samples, 12.08 s" "--quiet 12.04 is rounded to 151 samples"
 
 # Starting offset for the decimation.
 out="$("$DETECT" --offset 799 C2v0800016.dat)"
 has "$out" "every 800-th input sample from sample 800," "--offset 799 starts at input sample 800"
-has "$out" "intruder decisions: 1" "--offset 799 still gives 1 intruder decision on C2v0800016.dat"
+has "$out" "intrusions: 1" "--offset 799 still gives 1 intrusion on C2v0800016.dat"
 
 # Same input on another channel gives the same decisions, since channels are independent.
 a="$("$DETECT" --channel 0 C2v0800057.dat | awk '$1 ~ /^[0-9]+$/ {print $NF}')"
