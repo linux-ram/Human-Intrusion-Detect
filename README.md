@@ -43,7 +43,7 @@ It decides every 16 samples, about 1.3 seconds, and reports each event once.
 ## Notes on the recordings
 
 - The detector runs at 12.5 samples per second, as in the thesis. The recordings were sampled faster, so `detect` keeps only the samples it needs.
-- A sensor node runs all the time, but these recordings are short. `detect` adds 12 seconds of quiet signal before each one so the detector can settle. Without it (`--quiet 0`), neither recording gives an intruder decision.
+- These recordings are short, so `detect` adds 12 seconds of artificial quiet signal before each one to let the detector settle. Without it (`--quiet 0`), neither recording gives an intruder decision.
 - Converting volts to sensor readings assumes a 12-bit converter with a 2.5 V reference.
 - The recordings are not labeled, so this output is not a measure of accuracy. The paper has the field results.
 
