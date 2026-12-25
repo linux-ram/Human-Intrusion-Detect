@@ -54,7 +54,7 @@ It decides every 16 samples, about 1.3 seconds, and reports each event once.
 - `PIRSensorAnalyticalModel.m`: compares a model of the sensor signal with a recording
 - `ZeroCrossingIndexDetector.m`: finds zero crossings in a recording
 
-The two `.m` scripts run in MATLAB or GNU Octave. The SVM training code is not included.
+The two `.m` scripts are MATLAB code. The SVM training code is not included.
 
 ## References
 
