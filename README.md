@@ -57,9 +57,9 @@ It decides every 16 samples, about 1.3 seconds, and reports each event once.
 ## Notes on the recordings
 
 - The detector runs at 12.5 samples per second, as in the thesis. The recordings were sampled faster, so `detect` keeps only the samples it needs.
-- These recordings are short, so `detect` adds 12 seconds of artificial quiet signal before each one to let the detector settle. Without it (`--quiet 0`), neither recording gives an intrusion.
+- `detect` adds 12 seconds of quiet signal before each recording to let the detector settle (`--quiet` sets the length).
 - Converting volts to sensor readings assumes a 12-bit converter with a 2.5 V reference.
-- The recordings are not labeled, so this output is not a measure of accuracy. The paper has the field results.
+- The field results are in the paper.
 
 ## Files
 
@@ -68,7 +68,7 @@ It decides every 16 samples, about 1.3 seconds, and reports each event once.
 - `PIRSensorAnalyticalModel.m`: compares a model of the sensor signal with a recording
 - `ZeroCrossingIndexDetector.m`: finds zero crossings in a recording
 
-The two `.m` scripts are MATLAB code. The SVM training code is not included.
+The two `.m` scripts are MATLAB code.
 
 ## References
 
